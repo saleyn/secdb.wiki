@@ -43,6 +43,7 @@ secid:       1234
 ```
 ### Streams Metadata ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
+
 | ColumnName  | Type   | Description          |
 | ----------- | ------ | -------------------- |
 | Header      | byte   | 0x1 - Streams header |
@@ -101,6 +102,7 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 ### Trade ###
 The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
 Bits 0...3 are informational, and 4-7 are presence bits.
+
 | ColumnName | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x3 - Stream identifier                      |
@@ -120,6 +122,7 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 
 ### Order ###
 This message indicates an order-related event
+
 | ColumnName | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x4 - Stream identifier                      |
@@ -139,6 +142,7 @@ This message indicates an order-related event
 
 ### Summary ###
 This message contains market data summary information
+
 | ColumnName | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x5 - Stream identifier                      |
