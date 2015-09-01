@@ -15,7 +15,9 @@ Note: the format described below is for the new release but not currently implem
 | double   | floating point 64-bit number                                            |
 | leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)          |
 | uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128) |
-| datetime | number of microseconds since UNIX epoch (1970-01-01 00:00:00)           |
+| second   | uleb128 - number of seconds since UNIX epoch (1970-01-01 00:00:00)      |
+| datetime | uint64 - number of microseconds since UNIX epoch (1970-01-01 00:00:00)  |
+| difftime | uleb128 - number of microseconds since last difftime or second stamp    |
 | string   | string coded as size (uleb128) followed by UTF8 bytes                   |
 
 ### File Structure ###
@@ -40,6 +42,7 @@ instr:       #KOS
 secid:       1234
 ```
 ### Streams Metadata ###
+DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 | ColumnName  | Type   | Description          |
 | ----------- | ------ | -------------------- |
 | Header      | byte   | 0x1 - Streams header |
@@ -51,11 +54,12 @@ secid:       1234
 | ColumnName | Type   | Description         |
 | ---------- | ------ | ------------------- |
 | Header     | byte   | 0x2 - Stream header |
-| StreamID   | byte   | 1 - quote           |
-|            |        | 2 - order           |
-|            |        | 3 - trade           |
-|            |        | 4 - volume          |
-|            |        | 5 - message         |
+| StreamID   | byte   | 1 - Seconds         |
+|            |        | 2 - Quotes          |
+|            |        | 3 - Trade           |
+|            |        | 4 - Order           |
+|            |        | 5 - Summary         |
+|            |        | 6 - Message         |
 
 ### Candle Metadata ###
 | ColumnName  | Type   | Description                 |
@@ -76,4 +80,87 @@ secid:       1234
 | Close      | int32  | Close price in price steps  |
 | BuyVolume  | int32  | Total buy volume            |
 | SellVolume | int32  | Total sell volume           |
+| Offset     | uint64 | File offset to the first quote in this candle |
 
+## Stream Data ##
+### Seconds ###
+| ColumnName | Type    | Description                 |
+| ---------- | ------- | --------------------------- |
+| StreamID   | byte    | 0x1 - Stream identifier     |
+| Timestamp  | second  | Current Time                |
+
+### Quotes ###
+| ColumnName | Type     | Description                 |
+| ---------- | -------- | --------------------------- |
+| StreamID   | byte     | 0x2 - Stream identifier     |
+| Timestamp  | difftime | Current Time                |
+| Count      | uleb128  | Number of price quotes      |
+| Price      | leb128   | Price (in price steps)      |
+| Quantity   | leb128   | Bid Qty (>0), Ask Qty (<0)  |
+
+### Trade ###
+The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
+Bits 0...3 are informational, and 4-7 are presence bits.
+| ColumnName | Type     | Description                                  |
+| ---------- | -------- | -------------------------------------------- |
+| StreamID   | byte     | 0x3 - Stream identifier                      |
+| Timestamp  | difftime | Current Time                                 |
+| FieldMask  | byte     | Field presence bitmap. Bits:                 |
+|            |          | * 0..1 - Side (0 - undef, 1 - buy, 2 - sell) |
+|            |          | * 2    - Internal trade (vs external trades by other traders at exchange) |
+|            |          | * 3    - Agressor (1), passive (0)           |
+|            |          | * 4    - Trade ID                            |
+|            |          | * 5    - Order ID                            |
+|            |          | * 6    - Trade price (in price steps)        |
+|            |          | * 7    - Trade qty                           |
+| TradeID    | uleb128  | Trade identifier                             |
+| OrderID    | uleb128  | Order identifier corresponding to this trade |
+| TradePrice | leb128   | Trade price                                  |
+| TradeQty   | leb128   | Trade quantity                               |
+
+### Order ###
+This message indicates an order-related event
+| ColumnName | Type     | Description                                  |
+| ---------- | -------- | -------------------------------------------- |
+| StreamID   | byte     | 0x4 - Stream identifier                      |
+| Timestamp  | difftime | Current Time                                 |
+| FieldMask  | byte     | Field presence bitmap. Bits:                 |
+|            |          | * 0 - Order is internal (else - external)    |
+|            |          | * 1 - Cancel all (no following fields)       |
+|            |          | * 2 - Order is active (else - canceled)      |
+|            |          | * 3 - This is a replacement order (has OldOrderID) |
+|            |          | * 4 - Side (0 - buy, 1 - sell) of active order     |
+|            |          | * 5 - Order is take profit                   |
+|            |          | * 6 - This is stop-loss order                |
+| OrderID    | leb128   | Order number                                 |
+| Price      | leb128   | Order Price (in price steps)                 |
+| Quantity   | leb128   | Order Quantity or remaining quantity         |
+| OldOrderID | leb128   | Old OrderID for replacement orders           |
+
+### Summary ###
+This message contains market data summary information
+| ColumnName | Type     | Description                                  |
+| ---------- | -------- | -------------------------------------------- |
+| StreamID   | byte     | 0x5 - Stream identifier                      |
+| Timestamp  | difftime | Current Time                                 |
+| FieldMask  | byte     | Field presence bitmap. Bits:                 |
+|            |          | * 0 - total bid volume                       |
+|            |          | * 1 - total ask volume                       |
+|            |          | * 2 - session limits (high,low)              |
+|            |          | * 3 - open positions                         |
+|            |          | * 4 - total risk in base currency            |
+| BidQty     | uleb128  | Total bid volume                             |
+| AskQty     | uleb128  | Total ask volume                             |
+| Positions  | leb128   | Open positions (< 0 - short, > 0 - long)     |
+| RiskAmt    | leb128   | Total open risk amount (< 0 - profit)        |
+
+### Message ###
+| ColumnName | Type     | Description                                  |
+| ---------- | -------- | -------------------------------------------- |
+| StreamID   | byte     | 0x6 - Stream identifier                      |
+| Timestamp  | difftime | Current Time                                 |
+| Type       | byte     | Message type:                                |
+|            |          | * 0 - string                                 |
+|            |          | * 1 - resource identifier                    |
+| MsgBody    | string   | Message body                                 |
+| ResID      | uleb128  | Resource ID                                  |
