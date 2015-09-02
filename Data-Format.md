@@ -48,6 +48,7 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 | ----------- | ------ | -------------------- |
 | Header      | byte   | 0x1 - Streams header |
 | DataOffset  | uint32 | Offset to data       |
+| StreamNum   | byte   | Number of streams    |
 | StreamMeta  | struct | Stream Meatadata     |
 
 ### Stream Metadata ###
