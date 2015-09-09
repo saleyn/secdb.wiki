@@ -29,6 +29,8 @@ Candle Data
 ...
 Data
 ```
+File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
+
 ### File Header ###
 ```
 #!/usr/bin/env secdb
