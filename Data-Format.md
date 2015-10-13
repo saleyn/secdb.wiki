@@ -94,10 +94,10 @@ after the end of metadata. Used for file integrity checking.
 |             |         | 4 - Order                                     |
 |             |         | 5 - Summary                                   |
 |             |         | 6 - Message                                   |
-|             |         | 127 - Custom                                  |
+|             |         | 255 - Custom                                  |
 | CustomType  | uint32* | Custom stream type                            |
 | CustomDescr | string* | Stream description                            |
-(*) - optional if Type = 127
+(*) - optional if Type != 255
 
 ### Candles Metadata ###
 | ColumnName   | Type     | Description                   |
