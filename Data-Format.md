@@ -21,13 +21,39 @@ Note: the format described below is for the new release but not currently implem
 | string   | string coded as size (uleb128) followed by UTF8 bytes                   |
 
 ### File Structure ###
+* File is specific to one instrument/symbol
+* The number of streams is predefined at the time of file creation
+
 ```
-File Header
-Streams Metadata
-Candle Metadata  (e.g. 1H candles)
-Candle Data
-...
-Data
++---------------------------------+
+| File Header                     |
++---------------------------------+
+| Streams Metadata                |
+|+-------------------------------+|
+||Stream1 Metadata               ||
+|| ...                           ||
+||StreamN Metadata               ||
+|+-------------------------------+|
++---------------------------------+
+| Candles Metadata                |
+|+-------------------------------+|
+||Candle Resolution1 Block       ||
+|| ...                           ||
+||Candle ResolutionN Block       ||
+|+-------------------------------+|
++---------------------------------+
+|+-------------------------------+|
+||Candle Header1                 ||
+||Candle Res1 Data (e.g. 1m bars)||
+|+-------------------------------+|
+||Candle HeaderN                 ||
+||Candle ResN Data (e.g. 1h bars)||
+|+-------------------------------+|
++---------------------------------+
+|                                 |
+| Data                            |
+|                                 |
++---------------------------------+
 ```
 File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
 
@@ -46,51 +72,76 @@ secid:       1234
 ### Streams Metadata ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
-| ColumnName  | Type   | Description          |
-| ----------- | ------ | -------------------- |
-| Header      | byte   | 0x1 - Streams header |
-| DataOffset  | uint32 | Offset to data       |
-| StreamNum   | byte   | Number of streams    |
-| StreamMeta  | struct | Stream Meatadata     |
+| ColumnName  | Type     | Description          |
+| ----------- | -------- | -------------------- |
+| Header      | byte     | 0x1 - Streams header |
+| DataOffset  | uint32   | Offset to data (*)   |
+| StreamCount | byte     | Number of streams    |
+| StreamMeta  | struct[] | Stream Metadata      |
+(*) - used for validating that the position of data begins immediately
+after the end of metadata. Used for file integrity checking.
 
 ### Stream Metadata ###
-| ColumnName | Type   | Description         |
-| ---------- | ------ | ------------------- |
-| Header     | byte   | 0x2 - Stream header |
-| StreamID   | byte   | 1 - Seconds         |
-|            |        | 2 - Quotes          |
-|            |        | 3 - Trade           |
-|            |        | 4 - Order           |
-|            |        | 5 - Summary         |
-|            |        | 6 - Message         |
+| ColumnName  | Type    | Description                                   |
+| ----------- | ------  | --------------------------------------------- |
+| Header      | byte    | 0x2 - Stream header                           |
+| StreamID    | byte    | Order of this struct in Stream Metadata array |
+| Type        | byte    | 1 - Seconds                                   |
+|             |         | 2 - Quotes                                    |
+|             |         | 3 - Trade                                     |
+|             |         | 4 - Order                                     |
+|             |         | 5 - Summary                                   |
+|             |         | 6 - Message                                   |
+|             |         | 127 - Custom                                  |
+| CustomType  | uint32* | Custom stream type                            |
+| CustomDescr | string* | Stream description                            |
+(*) - optional if Type = 127
 
-### Candle Metadata ###
-| ColumnName  | Type   | Description                 |
-| ----------- | ------ | --------------------------- |
-| Header      | byte   | 0x3 - Candle header         |
-| Filler      | byte   |                             |
-| CandleSize  | uint16 | Size of a candle in seconds |
-| StartTime   | uint32 | Offset (sec) since midnight |
-| CandleCount | uint32 | Total number of candles     |
-| CandleData  | struct | Candle Data                 |
+### Candles Metadata ###
+| ColumnName   | Type     | Description                   |
+| ------------ | -------- | ----------------------------- |
+| Header       | byte     | 0x3 - Candles metadata header |
+| Filler       | byte     |                               |
+| BlocksCount  | uint16   | Number of candle blocks       |
+| InfoBlocks   | struct[] | Candle information block      |
+
+#### InfoBlock (Candle information block) ####
+| ColumnName   | Type     | Description                   |
+| ------------ | -------- | ----------------------------- |
+| Resolution   | uint32   | Resolution of Candle Data     |
+| DataOffset   | uint32   | Offset to Candle Data         |
+
+### Candle Header ###
+* Variable bit encoding is not used for candle data
+* Candle resolutions have pre-allocated chunk sizes
+* Candle data contains offsets in the data segment
+
+| ColumnName  | Type     | Description                   |
+| ----------- | -------- | ----------------------------- |
+| Header      | byte     | 0x4 - Candle Block Header     |
+| Filler      | byte     |                               |
+| CandleSize  | uint16   | Size of a candle in seconds   |
+| StartTime   | uint32   | Offset (sec) since midnight   |
+| CandleCount | uint32   | Total number of candles       |
+| CandleData  | struct[] | Candle Data                   |
 
 ### Candle Data ###
-| ColumnName | Type   | Description                 |
-| ---------- | ------ | --------------------------- |
-| Open       | int32  | Open price in price steps   |
-| High       | int32  | High price in price steps   |
-| Low        | int32  | Low price in price steps    |
-| Close      | int32  | Close price in price steps  |
-| BuyVolume  | int32  | Total buy volume            |
-| SellVolume | int32  | Total sell volume           |
+| ColumnName | Type   | Description                                   |
+| ---------- | ------ | --------------------------------------------- |
+| Open       | int32  | Open price in price steps                     |
+| High       | int32  | High price in price steps                     |
+| Low        | int32  | Low price in price steps                      |
+| Close      | int32  | Close price in price steps                    |
+| BuyVolume  | int32  | Total buy volume                              |
+| SellVolume | int32  | Total sell volume                             |
 | Offset     | uint64 | File offset to the first quote in this candle |
 
 ## Stream Data ##
 ### Seconds ###
-| ColumnName | Type    | Description                 |
-| ---------- | ------- | --------------------------- |
-| StreamID   | byte    | 0x1 - Stream identifier     |
-| Timestamp  | second  | Current Time                |
+| ColumnName | Type    | Description                  |
+| ---------- | ------- | ---------------------------- |
+| StreamID   | byte    | 0x1 - Stream identifier      |
+| Timestamp  | second  | Current Time                 |
 
 ### Quotes ###
 | ColumnName | Type     | Description                 |
