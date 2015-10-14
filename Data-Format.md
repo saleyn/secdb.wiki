@@ -89,17 +89,12 @@ after the end of metadata. Used for file integrity checking.
 | ColumnName  | Type    | Description                                   |
 | ----------- | ------  | --------------------------------------------- |
 | Header      | byte    | 0x2 - Stream header                           |
-| StreamID    | byte    | Order of this struct in Stream Metadata array |
-| Type        | byte    | 1 - Seconds                                   |
+| StreamID    | byte    | 1 - Seconds                                   |
 |             |         | 2 - Quotes                                    |
 |             |         | 3 - Trade                                     |
 |             |         | 4 - Order                                     |
 |             |         | 5 - Summary                                   |
 |             |         | 6 - Message                                   |
-|             |         | 255 - Custom                                  |
-| CustomType  | uint32* | Custom stream type                            |
-| CustomDescr | string* | Stream description                            |
-(*) - optional if Type != 255
 
 ### Candles Metadata ###
 | ColumnName   | Type     | Description                   |
