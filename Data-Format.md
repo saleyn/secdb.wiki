@@ -28,30 +28,32 @@ Note: the format described below is for the new release but not currently implem
 +---------------------------------+
 | File Header                     |
 +---------------------------------+
-| Streams Metadata                |
-|+-------------------------------+|
-||Stream1 Metadata               ||
-|| ...                           ||
-||StreamN Metadata               ||
-|+-------------------------------+|
-+---------------------------------+
-| Candles Metadata                |
-|+-------------------------------+|
-||Candle Resolution1 Block       ||
-|| ...                           ||
-||Candle ResolutionN Block       ||
-|+-------------------------------+|
-+---------------------------------+
-|+-------------------------------+|
-||Candle Header1                 ||
-||Candle Res1 Data (e.g. 1m bars)||
-|+-------------------------------+|
-||Candle HeaderN                 ||
-||Candle ResN Data (e.g. 1h bars)||
-|+-------------------------------+|
+| Streams Metadata                | ---- Has data offset pointing to ---+
+|+-------------------------------+|      the beginning of streamed data |
+||Stream1 Metadata               ||                                     v
+|| ...                           ||                                     |
+||StreamN Metadata               ||                                     |
+|+-------------------------------+|                                     |
++---------------------------------+                                     |
+| Candles Metadata                |                                     |
+|+-------------------------------+|                                     v
+||Candle Resolution1 Block       ||                                     |
+|| ...                           ||                                     |
+||Candle ResolutionN Block       ||                                     |
+|+-------------------------------+|                                     |
++---------------------------------+                                     |
+|+-------------------------------+|                                     |
+||Candle Header1                 ||                                     |
+||Candle Res1 Data (e.g. 1m bars)||                                     v
+|+-------------------------------+|                                     |
+||Candle HeaderN                 ||                                     |
+||Candle ResN Data (e.g. 1h bars)||                                     |
+|+-------------------------------+|                                     |
++---------------------------------+                                     |
+| Beginning of Stream Data Marker | <-----------------------------------+
 +---------------------------------+
 |                                 |
-| Data                            |
+| Stream Data                     |
 |                                 |
 +---------------------------------+
 ```
@@ -137,6 +139,12 @@ after the end of metadata. Used for file integrity checking.
 | BuyVolume  | int32  | Total buy volume                              |
 | SellVolume | int32  | Total sell volume                             |
 | Offset     | uint64 | File offset to the first quote in this candle |
+
+## Beginning of Stream Data Marker ##
+| ColumnName | Type   | Description                                   |
+| ---------- | ------ | --------------------------------------------- |
+| MagicConst | int32  | 0xFEDCBA21 (*)                                |
+(*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
 ### Seconds ###
