@@ -77,14 +77,15 @@ File Header is stored in ASCII format separated from the rest of the binary data
 ### File Header ###
 ```
 #!/usr/bin/env secdb
-version:     2
-date:        2012-01-15
-depth:       2
-px-step:     0.05
-exchange:    KRX
-symbol:      KPI
-instr:       #KOS
-secid:       1234
+version:  2
+date:     2012-01-15
+depth:    2
+px-step:  0.05
+exchange: KRX
+symbol:   KR4101
+instr:    KR4101K90008
+secid:    1234
+uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
 ### Streams Metadata ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
