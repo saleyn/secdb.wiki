@@ -135,12 +135,12 @@ after the end of metadata. Used for file integrity checking.
 | ----------- | -------- | ----------------------------- |
 | Header      | byte     | 0x4 - Candle Block Header     |
 | Filler      | byte     |                               |
-| CandleSize  | uint16   | Size of a candle in seconds   |
+| Resolution  | uint16   | Size of a candle in seconds   |
 | StartTime   | uint32   | Offset (sec) since midnight   |
 | CandleCount | uint32   | Total number of candles       |
 | CandleData  | struct[] | Candle Data                   |
 
-### Candle Data ###
+### CandleData ###
 | ColumnName | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | Open       | int32  | Open price in price steps                     |
