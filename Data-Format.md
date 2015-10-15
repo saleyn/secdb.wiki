@@ -2,6 +2,21 @@
 
 Note: the format described below is for the new release but not currently implemented!
 
+SecDB files are stored in the file system using the following naming convention:
+
+```
+ROOT_DIR   - variable holding the root of the SecDB directory tree
+
+${ROOT_DIR}/EXCHANGE/SYMBOL/YYYY/MM/INSTRUMENT-YYYYMMDD.sdb
+
+where:
+    EXCHANGE    - the name of the exchange (e.g. "KRX")
+    SYMBOL      - the company-specific symbol name of the given security (e.g. "KR4101")
+    YYYY        - market data year (e.g. "2015")
+    MM          - market data month in range 1..12 (e.g. "05")
+    INSTRUMENT  - exchange-specific instrument name (e.g. "KR4101K60008")
+```
+
 ### Data Types ###
 | Type     | Description                                                             |
 | -------- | ----------------------------------------------------------------------- |
