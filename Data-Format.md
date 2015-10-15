@@ -18,6 +18,9 @@ where:
 ```
 
 ### Data Types ###
+Note: SecDB uses [Little Endian](https://en.wikipedia.org/wiki/Endianness#Little-endian)
+format for serialization.
+
 | Type     | Description                                                             |
 | -------- | ----------------------------------------------------------------------- |
 | byte     | unsigned 8-bit integer                                                  |
