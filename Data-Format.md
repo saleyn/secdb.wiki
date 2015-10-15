@@ -52,17 +52,17 @@ where:
 +---------------------------------+                                     |
 | Candles Metadata                |                                     |
 |+-------------------------------+|                                     v
-||Candle Resolution1 Block       ||                                     |
+||Candle Info 1                  ||                                     |
 || ...                           ||                                     |
-||Candle ResolutionN Block       ||                                     |
+||Candle Info N                  ||                                     |
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
 |+-------------------------------+|                                     |
 ||Candle Header1                 ||                                     |
-||Candle Res1 Data (e.g. 1m bars)||                                     v
+||Candle Data1 (e.g. 1m bars)    ||                                     v
 |+-------------------------------+|                                     |
 ||Candle HeaderN                 ||                                     |
-||Candle ResN Data (e.g. 1h bars)||                                     |
+||Candle DataN (e.g. 1h bars)    ||                                     |
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
 | Beginning of Stream Data Marker | <-----------------------------------+
@@ -117,10 +117,10 @@ after the end of metadata. Used for file integrity checking.
 | ------------ | -------- | ----------------------------- |
 | Header       | byte     | 0x3 - Candles metadata header |
 | Filler       | byte     |                               |
-| BlocksCount  | uint16   | Number of candle blocks       |
-| InfoBlocks   | struct[] | Candle information block      |
+| InfoCount    | uint16   | Number of candle blocks       |
+| CandleInfos  | struct[] | Candle information block      |
 
-#### InfoBlock (Candle information block) ####
+#### CandleInfo (Candle information block) ####
 | ColumnName   | Type     | Description                   |
 | ------------ | -------- | ----------------------------- |
 | Resolution   | uint32   | Resolution of Candle Data     |
