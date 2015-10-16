@@ -50,7 +50,7 @@ format for serialization.
 |+-------------------------------+|      the beginning of streamed data |
 ||StreamMeta[1]                  ||                                     v
 || ...                           ||                                     |
-||StreamMeta[N]                  ||                                     |
+||StreamMeta[S]                  ||                                     |
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
 | CandlesMeta - Candles Metadata  |                                     |
