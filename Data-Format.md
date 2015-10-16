@@ -108,7 +108,7 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
-| ColumnName  | Type     | Description          |
+| Column      | Type     | Description          |
 | ----------- | -------- | -------------------- |
 | Header      | byte     | 0x1 - Streams header |
 | Compression | byte     | 0 - None             |
@@ -120,7 +120,7 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 after the end of metadata. Used for file integrity checking.
 
 ### StreamMeta (Stream Metadata) ###
-| ColumnName  | Type    | Description                                   |
+| Column      | Type    | Description                                   |
 | ----------- | ------  | --------------------------------------------- |
 | Header      | byte    | 0x2 - Stream header                           |
 | StreamID    | byte    | 1 - Seconds                                   |
@@ -131,7 +131,7 @@ after the end of metadata. Used for file integrity checking.
 |             |         | 6 - Message                                   |
 
 ### CandlesMeta (Candles Metadata) ###
-| ColumnName   | Type     | Description                   |
+| Column       | Type     | Description                   |
 | ------------ | -------- | ----------------------------- |
 | Header       | byte     | 0x3 - Candles metadata header |
 | Filler       | byte     |                               |
@@ -139,7 +139,7 @@ after the end of metadata. Used for file integrity checking.
 | CandleInfos  | struct[] | Array of CandleInfo           |
 
 #### CandleInfo (Candle information block) ####
-| ColumnName   | Type     | Description                                 |
+| Column       | Type     | Description                                 |
 | ------------ | -------- | ------------------------------------------- |
 | Resolution   | uint16   | Resolution of CandleData (up to 4h candles) |
 | DataOffset   | uint32   | Offset to CandleHeader                      |
@@ -149,7 +149,7 @@ after the end of metadata. Used for file integrity checking.
 * Candle resolutions have pre-allocated chunk sizes
 * Candle data contains offsets in the data segment
 
-| ColumnName  | Type     | Description                   |
+| Column      | Type     | Description                   |
 | ----------- | -------- | ----------------------------- |
 | Header      | byte     | 0x4 - Candle Block Header     |
 | Filler      | byte     |                               |
@@ -159,7 +159,7 @@ after the end of metadata. Used for file integrity checking.
 | Candle      | struct[] | Array of Candle               |
 
 ### Candle (Candle Data) ###
-| ColumnName | Type   | Description                                   |
+| Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | Open       | int32  | Open price in price steps                     |
 | High       | int32  | High price in price steps                     |
@@ -170,20 +170,20 @@ after the end of metadata. Used for file integrity checking.
 | Offset     | uint64 | File offset to the first quote in this candle |
 
 ## Beginning of Stream Data Marker ##
-| ColumnName | Type   | Description                                   |
+| Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | MagicConst | uint32 | 0xFEDCBA21 (*)                                |
 (*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
 ### Seconds ###
-| ColumnName | Type    | Description                  |
+| Column     | Type    | Description                  |
 | ---------- | ------- | ---------------------------- |
 | StreamID   | byte    | 0x1 - Stream identifier      |
 | Timestamp  | second  | Current Time                 |
 
 ### Quotes ###
-| ColumnName | Type     | Description                 |
+| Column     | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
 | StreamID   | byte     | 0x2 - Stream identifier     |
 | Timestamp  | difftime | Current Time                |
@@ -195,7 +195,7 @@ after the end of metadata. Used for file integrity checking.
 The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
 Bits 0...3 are informational, and 4-7 are presence bits.
 
-| ColumnName | Type     | Description                                  |
+| Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x3 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
@@ -215,7 +215,7 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 ### Order ###
 This message indicates an order-related event
 
-| ColumnName | Type     | Description                                  |
+| Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x4 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
@@ -235,7 +235,7 @@ This message indicates an order-related event
 ### Summary ###
 This message contains market data summary information
 
-| ColumnName | Type     | Description                                  |
+| Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x5 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
@@ -251,7 +251,7 @@ This message contains market data summary information
 | RiskAmt    | leb128   | Total open risk amount (< 0 - profit)        |
 
 ### Message ###
-| ColumnName | Type     | Description                                  |
+| Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x6 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
