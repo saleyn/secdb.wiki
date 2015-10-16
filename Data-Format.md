@@ -124,10 +124,10 @@ after the end of metadata. Used for file integrity checking.
 | CandleInfos  | struct[] | Candle information block      |
 
 #### CandleInfo (Candle information block) ####
-| ColumnName   | Type     | Description                   |
-| ------------ | -------- | ----------------------------- |
-| Resolution   | uint32   | Resolution of Candle Data     |
-| DataOffset   | uint32   | Offset to Candle Data         |
+| ColumnName   | Type     | Description                                 |
+| ------------ | -------- | ------------------------------------------- |
+| Resolution   | uint16   | Resolution of CandleData (up to 4h candles) |
+| DataOffset   | uint32   | Offset to CandleData                        |
 
 ### Candle Header ###
 * Variable bit encoding is not used for candle data
