@@ -199,17 +199,16 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 | ---------- | -------- | -------------------------------------------- |
 | StreamID   | byte     | 0x3 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
-| FieldMask  | byte     | Field presence bitmap. Bits:                 |
-|            |          | * 0..1 - Side (0 - undef, 1 - buy, 2 - sell) |
-|            |          | * 2    - Internal trade (vs external trades by other traders at exchange) |
-|            |          | * 3    - Agressor (1), passive (0)           |
-|            |          | * 4    - Trade ID                            |
-|            |          | * 5    - Order ID                            |
-|            |          | * 6    - Trade price (in price steps)        |
-|            |          | * 7    - Trade qty                           |
+| FieldMask  | byte     | Hybrid field presence bitmap. Bits:          |
+|            |          | * 0    - Internal trade (vs external trades by other traders at exchange) |
+|            |          | * 1..2 - Agressor (0 - undef, 1 - aggressor, 2 - passive)                 |
+|            |          | * 3    - Set if TradeID is present           |
+|            |          | * 4    - Set if OrderID is present           |
+|            |          | * 5    - Set if TradeQty is present          |
+|            |          | * 6    - Side (0 - buy, 1 - sell)            |
 | TradeID    | uleb128  | Trade identifier                             |
 | OrderID    | uleb128  | Order identifier corresponding to this trade |
-| TradePrice | leb128   | Trade price                                  |
+| TradePrice | leb128   | Trade price (in price steps)                 |
 | TradeQty   | leb128   | Trade quantity                               |
 
 ### Order ###
