@@ -257,5 +257,5 @@ This message contains market data summary information
 | Type       | byte     | Message type:                                |
 |            |          | * 0 - string                                 |
 |            |          | * 1 - resource identifier                    |
-| MsgBody    | string   | Message body                                 |
-| ResID      | uleb128  | Resource ID                                  |
+| MsgBody    | string   | Message body (optional: set if Type is 0)    |
+| ResID      | uleb128  | Resource ID  (optional: set if Type is 1)    |
