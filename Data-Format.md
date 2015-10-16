@@ -189,8 +189,22 @@ after the end of metadata. Used for file integrity checking.
 | StreamID   | byte     | 0x2 - Stream identifier     |
 | Timestamp  | difftime | Current Time                |
 | Count      | uleb128  | Number of price quotes      |
-| Price      | leb128   | Price (in price steps)      |
+| Quote      | struct[] | Array of PriceQty (*)       |
+(*) The value of the *first* price in the Quote array depends on the following rule:
+1. If this is the first quote being written within the current second since UNIX epoch,
+the value of the first price in the Quote array represents the actual price in price steps.
+2. For each subsequent quotes in the data stream within that second, the price value
+is the incremental difference in price steps between last Quote's price
+(the first value in the last Quote array) and the current price value in price steps.
+
+#### Quote ####
+| Column     | Type     | Description                 |
+| ---------- | -------- | --------------------------- |
+| Price      | leb128   | Price (in price steps) (*)  |
 | Quantity   | leb128   | Bid Qty (>0), Ask Qty (<0)  |
+(*) See the note above for the value of the first price in the Quote array.
+For every subsequent price at position N in the Quote array, the value is the
+difference between [N-1] and [N] price values expressed in price steps.
 
 ### Trade ###
 The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
