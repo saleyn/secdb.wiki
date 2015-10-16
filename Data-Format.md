@@ -247,7 +247,7 @@ This message contains market data summary information
 | BidQty     | uleb128  | Total bid volume                             |
 | AskQty     | uleb128  | Total ask volume                             |
 | Positions  | leb128   | Open positions (< 0 - short, > 0 - long)     |
-| RiskAmt    | leb128   | Total open risk amount (< 0 - profit)        |
+| RiskAmt    | double   | Total open risk amount (< 0 - profit)        |
 
 ### Message ###
 | Column     | Type     | Description                                  |
