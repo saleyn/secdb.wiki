@@ -33,8 +33,8 @@ format for serialization.
 | double   | floating point 64-bit number                                            |
 | leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)          |
 | uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128) |
-| second   | uleb128 - number of seconds since UNIX epoch (1970-01-01 00:00:00)      |
-| datetime | uint64 - number of microseconds since UNIX epoch (1970-01-01 00:00:00)  |
+| second   | uleb128 - seconds since UNIX epoch (1970-01-01 00:00:00 UTC)            |
+| datetime | uint64 - microseconds since UNIX epoch (1970-01-01 00:00:00 UTC)        |
 | difftime | uleb128 - number of microseconds since last difftime or second stamp    |
 | string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)       |
 
@@ -92,6 +92,18 @@ instr:    KR4101K90008
 secid:    1234
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
+| Field       | Format     | Description                      |
+| ----------- | ---------- | -------------------------------- |
+| version     | Int        | File format version              |
+| date        | YYYY-MM-DD | UTC date of market data          |
+| depth       | Int        | Max depth of market quote levels |
+| px-step     | Float      | Instrument's minimal price step  |
+| exchange    | String     | Exchange producing market data   |
+| symbol      | String     | Company-specific security name   |
+| instr       | String     | Exchange-specific security name  |
+| secid       | Inst       | Exchange-specific security ID    |
+| uuid        | String     | Company-specific unique file ID  |
+
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
