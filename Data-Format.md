@@ -80,30 +80,31 @@ format for serialization.
 
 ### File Header ###
 File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
-
+Required fields are given in the order listed below. The header may contain optional fields
+immediately after the required section and before the terminating ``\n\n``.
 ```
 #!/usr/bin/env secdb
 version:  2
 date:     2012-01-15
-depth:    2
-px-step:  0.05
 exchange: KRX
 symbol:   KR4101
 instr:    KR4101K90008
 secid:    1234
+depth:    2
+px-step:  0.05
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
-| Field       | Format     | Description                      |
-| ----------- | ---------- | -------------------------------- |
-| version     | Int        | File format version              |
-| date        | YYYY-MM-DD | UTC date of market data          |
-| depth       | Int        | Max depth of market quote levels |
-| px-step     | Float      | Instrument's minimal price step  |
-| exchange    | String     | Exchange producing market data   |
-| symbol      | String     | Company-specific security name   |
-| instr       | String     | Exchange-specific security name  |
-| secid       | Inst       | Exchange-specific security ID    |
-| uuid        | String     | Company-specific unique file ID  |
+| Field       | Format     | Required | Description                      |
+| ----------- | ---------- | -------- | -------------------------------- |
+| version     | Int        |    Y     | File format version              |
+| date        | YYYY-MM-DD |    Y     | UTC date of market data          |
+| exchange    | String     |    Y     | Exchange producing market data   |
+| symbol      | String     |    Y     | Company-specific security name   |
+| instr       | String     |    Y     | Exchange-specific security name  |
+| secid       | Inst       |    Y     | Exchange-specific security ID    |
+| depth       | Int        |    Y     | Max depth of market quote levels |
+| px-step     | Float      |    Y     | Instrument's minimal price step  |
+| uuid        | String     |    Y     | Company-specific unique file ID  |
 
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
