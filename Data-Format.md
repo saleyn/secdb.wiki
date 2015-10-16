@@ -46,26 +46,28 @@ format for serialization.
 +---------------------------------+
 | File Header                     |
 +---------------------------------+
-| Streams Metadata                | ---- Has data offset pointing to ---+
+| StreamsMeta - Streams Metadata  | ---- Has data offset pointing to ---+
 |+-------------------------------+|      the beginning of streamed data |
-||Stream1 Metadata               ||                                     v
+||StreamMeta[1]                  ||                                     v
 || ...                           ||                                     |
-||StreamN Metadata               ||                                     |
+||StreamMeta[N]                  ||                                     |
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
-| Candles Metadata                |                                     |
+| CandlesMeta - Candles Metadata  |                                     |
 |+-------------------------------+|                                     v
-||Candle Info 1                  ||                                     |
-|| ...                           ||                                     |
-||Candle Info N                  ||                                     |
-|+-------------------------------+|                                     |
-+---------------------------------+                                     |
-|+-------------------------------+|                                     |
-||Candle Header1                 ||                                     |
-||Candle Data1 (e.g. 1m bars)    ||                                     v
-|+-------------------------------+|                                     |
-||Candle HeaderN                 ||                                     |
-||Candle DataN (e.g. 1h bars)    ||                                     |
+||CandleInfo[1]                  || -- Offset to candle data --+        |
+|| ...                           ||                            |        |
+||CandleInfo[N]                  || ----+                      v        |
+|+-------------------------------+|     |                      |        |
++---------------------------------+     v                      |        |
+|+-------------------------------+|     |                      |        |
+||CandleHeader[1] (e.g. 1m bars) || <---|----------------------+        |
+||Candle[1]                      ||     |                               v
+||Candle[M]                      ||     |                               |
+|+-------------------------------+|     |                               |
+||CandleHeader[N] (e.g. 1h bars) || <---+                               |
+||Candle[1]                      ||                                     v
+||Candle[K]                      ||                                     |
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
 | Beginning of Stream Data Marker | <-----------------------------------+
@@ -90,7 +92,7 @@ instr:    KR4101K90008
 secid:    1234
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
-### Streams Metadata ###
+### StreamsMeta - Streams Metadata ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
 | ColumnName  | Type     | Description          |
@@ -100,11 +102,11 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 |             |          | 1 - gzip             |
 | DataOffset  | uint32   | Offset to data (*)   |
 | StreamCount | byte     | Number of streams    |
-| StreamMeta  | struct[] | Stream Metadata      |
+| StreamMetas | struct[] | Array of StreamMeta  |
 (*) - used for validating that the position of data begins immediately
 after the end of metadata. Used for file integrity checking.
 
-### Stream Metadata ###
+### StreamMeta - Stream Metadata ###
 | ColumnName  | Type    | Description                                   |
 | ----------- | ------  | --------------------------------------------- |
 | Header      | byte    | 0x2 - Stream header                           |
@@ -121,15 +123,15 @@ after the end of metadata. Used for file integrity checking.
 | Header       | byte     | 0x3 - Candles metadata header |
 | Filler       | byte     |                               |
 | InfoCount    | uint16   | Number of candle blocks       |
-| CandleInfos  | struct[] | Candle information block      |
+| CandleInfos  | struct[] | Array of CandleInfo           |
 
 #### CandleInfo (Candle information block) ####
 | ColumnName   | Type     | Description                                 |
 | ------------ | -------- | ------------------------------------------- |
 | Resolution   | uint16   | Resolution of CandleData (up to 4h candles) |
-| DataOffset   | uint32   | Offset to CandleData                        |
+| DataOffset   | uint32   | Offset to CandleHeader                      |
 
-### Candle Header ###
+### CandleHeader - Candle Metadata ###
 * Variable bit encoding is not used for candle data
 * Candle resolutions have pre-allocated chunk sizes
 * Candle data contains offsets in the data segment
@@ -141,9 +143,9 @@ after the end of metadata. Used for file integrity checking.
 | Resolution  | uint16   | Size of a candle in seconds   |
 | StartTime   | uint32   | Offset (sec) since midnight   |
 | CandleCount | uint32   | Total number of candles       |
-| CandleData  | struct[] | Candle Data                   |
+| Candle      | struct[] | Array of Candle               |
 
-### CandleData ###
+### Candle - Candle Data ###
 | ColumnName | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | Open       | int32  | Open price in price steps                     |
@@ -157,7 +159,7 @@ after the end of metadata. Used for file integrity checking.
 ## Beginning of Stream Data Marker ##
 | ColumnName | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
-| MagicConst | int32  | 0xFEDCBA21 (*)                                |
+| MagicConst | uint32 | 0xFEDCBA21 (*)                                |
 (*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
