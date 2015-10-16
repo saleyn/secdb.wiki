@@ -92,7 +92,7 @@ instr:    KR4101K90008
 secid:    1234
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
-### StreamsMeta - Streams Metadata ###
+### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
 | ColumnName  | Type     | Description          |
@@ -106,7 +106,7 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 (*) - used for validating that the position of data begins immediately
 after the end of metadata. Used for file integrity checking.
 
-### StreamMeta - Stream Metadata ###
+### StreamMeta (Stream Metadata) ###
 | ColumnName  | Type    | Description                                   |
 | ----------- | ------  | --------------------------------------------- |
 | Header      | byte    | 0x2 - Stream header                           |
@@ -117,7 +117,7 @@ after the end of metadata. Used for file integrity checking.
 |             |         | 5 - Summary                                   |
 |             |         | 6 - Message                                   |
 
-### Candles Metadata ###
+### CandlesMeta (Candles Metadata) ###
 | ColumnName   | Type     | Description                   |
 | ------------ | -------- | ----------------------------- |
 | Header       | byte     | 0x3 - Candles metadata header |
@@ -131,7 +131,7 @@ after the end of metadata. Used for file integrity checking.
 | Resolution   | uint16   | Resolution of CandleData (up to 4h candles) |
 | DataOffset   | uint32   | Offset to CandleHeader                      |
 
-### CandleHeader - Candle Metadata ###
+### CandleHeader (Candle Metadata) ###
 * Variable bit encoding is not used for candle data
 * Candle resolutions have pre-allocated chunk sizes
 * Candle data contains offsets in the data segment
@@ -145,7 +145,7 @@ after the end of metadata. Used for file integrity checking.
 | CandleCount | uint32   | Total number of candles       |
 | Candle      | struct[] | Array of Candle               |
 
-### Candle - Candle Data ###
+### Candle (Candle Data) ###
 | ColumnName | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | Open       | int32  | Open price in price steps                     |
