@@ -36,7 +36,7 @@ format for serialization.
 | second   | uleb128 - number of seconds since UNIX epoch (1970-01-01 00:00:00)      |
 | datetime | uint64 - number of microseconds since UNIX epoch (1970-01-01 00:00:00)  |
 | difftime | uleb128 - number of microseconds since last difftime or second stamp    |
-| string   | string coded as size (uleb128) followed by UTF8 bytes                   |
+| string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)       |
 
 ### File Structure ###
 * File is specific to one instrument/symbol
