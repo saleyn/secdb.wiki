@@ -77,9 +77,10 @@ format for serialization.
 |                                 |
 +---------------------------------+
 ```
-File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
 
 ### File Header ###
+File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
+
 ```
 #!/usr/bin/env secdb
 version:  2
