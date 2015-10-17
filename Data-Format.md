@@ -234,22 +234,22 @@ difference between `[N-1]` and `[N]` price values expressed in price steps.
 The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
 Bits 0...3 are informational, and 4-7 are presence bits.
 
-| Column     | Type     | Description                                  |
-| ---------- | -------- | -------------------------------------------- |
-| IsDelta    | bit{1}   | 0-Full, 1-Delta                              |
-| StreamID   | bit{2:7} | 0x02 - Trade stream identifier               |
-| Timestamp  | difftime | Current Time                                 |
-| FieldMask  | byte     | Hybrid field presence bitmap. Bits:          |
+| Column     | Type     | Description                                                               |
+| ---------- | -------- | ------------------------------------------------------------------------- |
+| IsDelta    | bit{1}   | 0-Full, 1-Delta                                                           |
+| StreamID   | bit{2:7} | 0x02 - Trade stream identifier                                            |
+| Timestamp  | difftime | Current Time                                                              |
+| FieldMask  | byte     | Hybrid field presence bitmap. Bits:                                       |
 |            |          | * 0    - Internal trade (vs external trades by other traders at exchange) |
 |            |          | * 1..2 - Agressor (0 - undef, 1 - aggressor, 2 - passive)                 |
-|            |          | * 3    - Set if TradeID is present           |
-|            |          | * 4    - Set if OrderID is present           |
-|            |          | * 5    - Set if TradeQty is present          |
-|            |          | * 6    - Side (0 - buy, 1 - sell)            |
-| TradeID    | uleb128  | Trade identifier                             |
-| OrderID    | uleb128  | Order identifier corresponding to this trade |
-| Price      | leb128   | Trade price (in price steps) (*)             |
-| Qty        | leb128   | Trade quantity                               |
+|            |          | * 3    - Side (0 - buy, 1 - sell)                                         |
+|            |          | * 4    - Set if trade Qty is present                                      |
+|            |          | * 5    - Set if TradeID is present                                        |
+|            |          | * 6    - Set if OrderID is present                                        |
+| Price      | leb128   | Trade price (in price steps) (*)                                          |
+| Qty        | leb128   | Trade quantity (optional)                                                 |
+| TradeID    | uleb128  | Trade identifier (optional)                                               |
+| OrderID    | uleb128  | Order identifier corresponding to this trade (optional)                   |
 (*) The encoding of the trade `Price` value is determined by the following rule:
 
 * If this is the first Trade sample being written after the Second sample,
