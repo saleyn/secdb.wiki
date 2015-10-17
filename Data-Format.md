@@ -136,30 +136,27 @@ after the end of metadata. Used for file integrity checking.
 | ------------ | -------- | ----------------------------- |
 | Header       | byte     | 0x3 - Candles metadata header |
 | Filler       | byte     |                               |
-| InfoCount    | uint16   | Number of candle blocks       |
-| CandleInfos  | struct[] | Array of CandleInfo           |
-
-#### CandleInfo (Candle information block) ####
-| Column       | Type     | Description                                 |
-| ------------ | -------- | ------------------------------------------- |
-| Resolution   | uint16   | Resolution of CandleData (up to 4h candles) |
-| DataOffset   | uint32   | Offset to CandleHeader                      |
+| HdrCount     | uint16   | Number of candle headers      |
+| CandleHdrs   | struct[] | Array of CandleHeader         |
 
 ### CandleHeader (Candle Metadata) ###
 * Variable bit encoding is not used for candle data
 * Candle resolutions have pre-allocated chunk sizes
 * Candle data contains offsets in the data segment
 
-| Column      | Type     | Description                   |
-| ----------- | -------- | ----------------------------- |
-| Header      | byte     | 0x4 - Candle Block Header     |
-| Filler      | byte     |                               |
-| Resolution  | uint16   | Size of a candle in seconds   |
-| StartTime   | uint32   | Offset (sec) since midnight   |
-| CandleCount | uint32   | Total number of candles       |
-| Candle      | struct[] | Array of Candle               |
+| Column      | Type     | Description                       |
+| ----------- | -------- | --------------------------------- |
+| Header      | byte     | 0x4 - Candle Block Header         |
+| Filler      | byte     |                                   |
+| Resolution  | uint16   | Size of a candle in seconds       |
+| StartTime   | uint32   | Offset (sec) since midnight       |
+| CandleCount | uint32   | Total number of candles           |
+| DataOffset  | uint32   | Offset of candle data in file(*)  |
+(*) - The offset is specified from the beginning of file
 
 ### Candle (Candle Data) ###
+* These samples get repeated CandleCount times as specified in the corresponding CandleHeader
+
 | Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | Open       | int32  | Open price in price steps                     |
@@ -173,7 +170,7 @@ after the end of metadata. Used for file integrity checking.
 ## Beginning of Stream Data Marker ##
 | Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
-| MagicConst | uint32 | 0xFEDCBA21 (*)                                |
+| MagicConst | uint32 | 0xABBABABA (*)                                |
 (*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
