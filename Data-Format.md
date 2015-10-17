@@ -180,6 +180,7 @@ after the end of metadata. Used for file integrity checking.
 ### Seconds ###
 This is a mandatory stream designated to record markers of seconds elapsed
 since UTC midnight of current file's date.
+
 | Column     | Type    | Description                              |
 | ---------- | ------- | ---------------------------------------- |
 | StreamID   | byte    | 0x0 - Stream identifier                  |
