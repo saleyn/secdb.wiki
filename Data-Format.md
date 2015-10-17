@@ -21,22 +21,22 @@ where:
 Note: SecDB uses [Little Endian](https://en.wikipedia.org/wiki/Endianness#Little-endian)
 format for serialization.
 
-| Type     | Description                                                             |
-| -------- | ----------------------------------------------------------------------- |
-| byte     | unsigned 8-bit integer                                                  |
-| int16    | signed 16-bit integer                                                   |
-| uint16   | unsigned 16-bit integer                                                 |
-| int32    | signed 32-bit integer                                                   |
-| uint32   | unsigned 32-bit integer                                                 |
-| int64    | signed 64-bit integer                                                   |
-| uint64   | unsigned 64-bit integer                                                 |
-| double   | floating point 64-bit number                                            |
-| leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)          |
-| uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128) |
-| second   | uleb128 - seconds since UNIX epoch (1970-01-01 00:00:00 UTC)            |
-| datetime | uint64 - microseconds since UNIX epoch (1970-01-01 00:00:00 UTC)        |
-| difftime | uleb128 - number of microseconds since last difftime or second stamp    |
-| string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)       |
+| Type     | Description                                                                |
+| -------- | -------------------------------------------------------------------------- |
+| byte     | unsigned 8-bit integer                                                     |
+| int16    | signed 16-bit integer                                                      |
+| uint16   | unsigned 16-bit integer                                                    |
+| int32    | signed 32-bit integer                                                      |
+| uint32   | unsigned 32-bit integer                                                    |
+| int64    | signed 64-bit integer                                                      |
+| uint64   | unsigned 64-bit integer                                                    |
+| double   | floating point 64-bit number                                               |
+| leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)             |
+| uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128)    |
+| msecond  | int (24bits) seconds since midnight of the current date of this file (UTC) |
+| datetime | uint64 - microseconds since UNIX epoch (1970-01-01 00:00:00 UTC)           |
+| difftime | uleb128 - number of microseconds since last difftime or second stamp       |
+| string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)          |
 
 ### File Structure ###
 * File is specific to one instrument/symbol
@@ -81,7 +81,7 @@ format for serialization.
 ### File Header ###
 File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
 Required fields are given in the order listed below. The header may contain optional fields
-immediately after the required section and before the terminating ``\n\n``.
+immediately after the required section and before the terminating ``\n\n\0\0\0\0``.
 ```
 #!/usr/bin/env secdb
 version:  2
@@ -99,12 +99,12 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | version     | Int        |    Y     | File format version              |
 | date        | YYYY-MM-DD |    Y     | UTC date of market data          |
 | exchange    | String     |    Y     | Exchange producing market data   |
-| symbol      | String     |    Y     | Company-specific security name   |
-| instr       | String     |    Y     | Exchange-specific security name  |
-| secid       | Inst       |    Y     | Exchange-specific security ID    |
+| symbol      | String     |    Y     | Company-assigned security name   |
+| instr       | String     |    Y     | Exchange-assigned security name  |
+| secid       | Inst       |    Y     | Exchange-assigned security ID    |
 | depth       | Int        |    Y     | Max depth of market quote levels |
 | px-step     | Float      |    Y     | Instrument's minimal price step  |
-| uuid        | String     |    Y     | Company-specific unique file ID  |
+| uuid        | String     |    Y     | Company-generated Unique file ID |
 
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
@@ -178,10 +178,10 @@ after the end of metadata. Used for file integrity checking.
 
 ## Stream Data ##
 ### Seconds ###
-| Column     | Type    | Description                  |
-| ---------- | ------- | ---------------------------- |
-| StreamID   | byte    | 0x1 - Stream identifier      |
-| Timestamp  | second  | Current Time                 |
+| Column     | Type    | Description                              |
+| ---------- | ------- | ---------------------------------------- |
+| StreamID   | byte    | 0x1 - Stream identifier                  |
+| Timestamp  | msecond | (3 bytes) Current seconds since midnight |
 
 ### Quotes ###
 | Column     | Type     | Description                 |
