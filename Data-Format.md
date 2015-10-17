@@ -202,12 +202,12 @@ is the incremental difference (in price steps) between the last Quotes sample's 
 (the first value in the last processed Quotes.PxLevels array) and
 the first price value in the current Quotes.PxLevels array (in price steps).
 
-#### PriceQty ####
+#### PxLevel (Price Level) ####
 | Column     | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
 | Price      | leb128   | Price (in price steps) (*)  |
 | Quantity   | leb128   | Bid Qty (>0), Ask Qty (<0)  |
-(*) See the note above for the value of the first price in the Quote array.
+(*) See the note above for the value of the first price in the PxLevels array.
 For every subsequent price at position `N` in the Quote array, the value is the
 difference between `[N-1]` and `[N]` price values expressed in price steps.
 
