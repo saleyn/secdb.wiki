@@ -109,14 +109,14 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
 
-| Column      | Type     | Description          |
-| ----------- | -------- | -------------------- |
-| Header      | byte     | 0x1 - Streams header |
-| Compression | byte     | 0 - None             |
-|             |          | 1 - gzip             |
-| DataOffset  | uint32   | Offset to data (*)   |
-| StreamCount | byte     | Number of streams    |
-| StreamMetas | struct[] | Array of StreamMeta  |
+| Column      | Type     | Description                                        |
+| ----------- | -------- | -------------------------------------------------- |
+| Header      | byte     | 0x1 - Streams header                               |
+| Compression | byte     | 0 - None                                           |
+|             |          | 1 - gzip                                           |
+| DataOffset  | uint32   | Offset to data (*)                                 |
+| StreamCount | byte     | Number of streams (excluding mandatory StreamID=0) |
+| StreamMetas | struct[] | Array of StreamMeta                                |
 (*) - used for validating that the position of data begins immediately
 after the end of metadata. Used for file integrity checking.
 
@@ -124,12 +124,12 @@ after the end of metadata. Used for file integrity checking.
 | Column      | Type    | Description                                   |
 | ----------- | ------  | --------------------------------------------- |
 | Header      | byte    | 0x2 - Stream header                           |
-| StreamID    | byte    | 1 - Seconds                                   |
-|             |         | 2 - Quotes                                    |
-|             |         | 3 - Trade                                     |
-|             |         | 4 - Order                                     |
-|             |         | 5 - Summary                                   |
-|             |         | 6 - Message                                   |
+| StreamID    | byte    | 0 - Seconds (mandatory stream)                |
+|             |         | 1 - Quotes                                    |
+|             |         | 2 - Trade                                     |
+|             |         | 3 - Order                                     |
+|             |         | 4 - Summary                                   |
+|             |         | 5 - Message                                   |
 
 ### CandlesMeta (Candles Metadata) ###
 | Column       | Type     | Description                   |
@@ -178,15 +178,17 @@ after the end of metadata. Used for file integrity checking.
 
 ## Stream Data ##
 ### Seconds ###
+This is a mandatory stream designated to record markers of seconds elapsed
+since UTC midnight of current file's date.
 | Column     | Type    | Description                              |
 | ---------- | ------- | ---------------------------------------- |
-| StreamID   | byte    | 0x1 - Stream identifier                  |
+| StreamID   | byte    | 0x0 - Stream identifier                  |
 | Timestamp  | msecond | (3 bytes) Current seconds since midnight |
 
 ### Quotes ###
 | Column     | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
-| StreamID   | byte     | 0x2 - Stream identifier     |
+| StreamID   | byte     | 0x1 - Stream identifier     |
 | Timestamp  | difftime | Current Time                |
 | Count      | uleb128  | Number of price quotes      |
 | Quote      | struct[] | Array of PriceQty (*)       |
@@ -213,7 +215,7 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x3 - Stream identifier                      |
+| StreamID   | byte     | 0x2 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Hybrid field presence bitmap. Bits:          |
 |            |          | * 0    - Internal trade (vs external trades by other traders at exchange) |
@@ -232,7 +234,7 @@ This message indicates an order-related event
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x4 - Stream identifier                      |
+| StreamID   | byte     | 0x3 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Field presence bitmap. Bits:                 |
 |            |          | * 0 - Order is internal (else - external)    |
@@ -252,7 +254,7 @@ This message contains market data summary information
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x5 - Stream identifier                      |
+| StreamID   | byte     | 0x4 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Field presence bitmap. Bits:                 |
 |            |          | * 0 - total bid volume                       |
@@ -268,7 +270,7 @@ This message contains market data summary information
 ### Message ###
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x6 - Stream identifier                      |
+| StreamID   | byte     | 0x5 - Stream identifier                      |
 | Timestamp  | difftime | Current Time                                 |
 | Type       | byte     | Message type:                                |
 |            |          | * 0 - string                                 |
