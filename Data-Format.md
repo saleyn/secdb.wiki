@@ -81,7 +81,7 @@ format for serialization.
 ### File Header ###
 File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
 Required fields are given in the order listed below. The header may contain optional fields
-immediately after the required section and before the terminating ``\n\n\0\0\0\0``.
+immediately after the required section and before the terminating ``\n\n``.
 ```
 #!/usr/bin/env secdb
 version:  2
