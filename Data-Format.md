@@ -177,7 +177,7 @@ after the end of metadata. Used for file integrity checking.
 (*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
-Stream Data constists of a header and body.
+Stream Data consists of a header and body.
 The header is composed of three fields:
 ```
 +-------+--------+---------+
@@ -185,6 +185,12 @@ The header is composed of three fields:
 +-------+--------+---------+
   1bit     7bits    leb128
 ```
+* `IsDelta`   - Indicates if the sample contains a metric (e.g. price) that represents
+  the delta from the prior sample in the same stream
+* `StreamID`  - the stream identifier
+* `Timestamp` - in the `Seconds` stream this value is the number of seconds since midnight (UTC).
+In all other streams this is the number of microseconds since the second found in the prior
+`Seconds` sample.
 
 ### Seconds Stream ###
 This is a mandatory stream designated to record markers of seconds elapsed
