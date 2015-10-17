@@ -177,16 +177,26 @@ after the end of metadata. Used for file integrity checking.
 (*) This constant value signifies beginning of data streams
 
 ## Stream Data ##
-### Seconds ###
+Stream Data constists of a header and body.
+The header is composed of three fields:
+```
++-------+--------+---------+
+|IsDelta|StreamID|Timestamp|
++-------+--------+---------+
+  1bit     7bits    leb128
+```
+
+### Seconds Stream ###
 This is a mandatory stream designated to record markers of seconds elapsed
 since UTC midnight of current file's date.
 
-| Column     | Type    | Description                              |
-| ---------- | ------- | ---------------------------------------- |
-| StreamID   | byte    | 0x0 - Stream identifier                  |
-| Timestamp  | msecond | (3 bytes) Current seconds since midnight |
+| Column     | Type      | Description                              |
+| ---------- | --------- | ---------------------------------------- |
+| IsDelta    | bit{1}    | Const: 0-Full                            |
+| StreamID   | bit{2:7}  | 0x00 - Seconds stream identifier         |
+| Timestamp  | msecond   | (3 bytes) Current seconds since midnight |
 
-### Quotes ###
+### Quotes Stream ###
 | Column     | Type      | Description                    |
 | ---------- | --------- | ------------------------------ |
 | IsDelta    | bit{1}    | 0-Full, 1-Delta                |
@@ -214,7 +224,7 @@ since UTC midnight of current file's date.
 For every subsequent price at position `N` in the Quote array, the value is the
 difference between `[N-1]` and `[N]` price values expressed in price steps.
 
-### Trade ###
+### Trade Stream ###
 The FieldMask is a bitmap field that defines presence of corresponding optional fields in the data.
 Bits 0...3 are informational, and 4-7 are presence bits.
 
@@ -244,7 +254,7 @@ Bits 0...3 are informational, and 4-7 are presence bits.
   the last `Trade`'s `Price` and the current `Price` price value
   (in price steps).  In this case `IsDelta` is set to `1`.
 
-### Order ###
+### Order Stream ###
 This message indicates an order-related event
 
 | Column     | Type     | Description                                  |
@@ -266,7 +276,7 @@ This message indicates an order-related event
 | OldOrderID | leb128   | Old OrderID for replacement orders           |
 (*) Price encoding follows the same rule as for `Trades.Price`.
 
-### Summary ###
+### Summary Stream ###
 This message contains market data summary information
 
 | Column     | Type     | Description                                  |
