@@ -191,15 +191,16 @@ since UTC midnight of current file's date.
 | ---------- | -------- | ---------------------------- |
 | StreamID   | byte     | 0x1 - Stream identifier      |
 | Timestamp  | difftime | Current Time                 |
-| Count      | byte     | Count of PriceQty items      |
-| Quote      | struct[] | Array of PriceQty (*)        |
-(*) The value of the _first_ price in the Quote array depends on the following rule:
+| Count      | byte     | Count of PxLevel items       |
+| PxLevels   | struct[] | Array of PxLevel (*)         |
+(*) The value of the _first_ price in the PxLevels array depends on the following rule:
 
-* If this is the first quote being written within the current second since UNIX epoch,
-the value of the first price in the Quote array represents the actual price in price steps.
-* For each subsequent quotes in the data stream within that second, the price value
-is the incremental difference in price steps between last Quote's price
-(the first value in the last Quote array) and the current price value in price steps.
+* If this is the first Quotes sample being written within the current second since UNIX epoch,
+the value of the first price in the PxLevels array represents the actual price value (in price steps).
+* For each subsequent Quotes sample in the data stream within that second, the price value
+is the incremental difference (in price steps) between the last Quotes sample's price
+(the first value in the last processed Quotes.PxLevels array) and
+the first price value in the current Quotes.PxLevels array (in price steps).
 
 #### PriceQty ####
 | Column     | Type     | Description                 |
