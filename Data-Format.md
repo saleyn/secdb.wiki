@@ -187,20 +187,23 @@ since UTC midnight of current file's date.
 | Timestamp  | msecond | (3 bytes) Current seconds since midnight |
 
 ### Quotes ###
-| Column     | Type     | Description                  |
-| ---------- | -------- | ---------------------------- |
-| StreamID   | byte     | 0x1 - Stream identifier      |
-| Timestamp  | difftime | Current Time                 |
-| Count      | byte     | Count of PxLevel items       |
-| PxLevels   | struct[] | Array of PxLevel (*)         |
+| Column     | Type      | Description                    |
+| ---------- | --------- | ------------------------------ |
+| IsDelta    | bit{1}    | 0-Full, 1-Delta                |
+| StreamID   | bit{2:7}  | 0x01 - Quote stream identifier |
+| Timestamp  | difftime  | Current Time                   |
+| Count      | byte      | Count of PxLevel items         |
+| PxLevels   | struct[]  | Array of PxLevel (*)           |
 (*) The value of the _first_ price in the PxLevels array depends on the following rule:
 
-* If this is the first Quotes sample being written within the current second since UNIX epoch,
-the value of the first price in the PxLevels array represents the actual price value (in price steps).
-* For each subsequent Quotes sample in the data stream within that second, the price value
-is the incremental difference (in price steps) between the last Quotes sample's price
-(the first value in the last processed Quotes.PxLevels array) and
-the first price value in the current Quotes.PxLevels array (in price steps).
+* If this is the first `Quotes` sample being written after the `Second` sample,
+  the value of the first price in the `PxLevels` array represents the actual price value
+  (in price steps). In this case `IsDelta` is set to `0`.
+* For each subsequent `Quotes` sample in the data stream within that `Second`,
+  the price value is the incremental difference (in price steps) between the last
+  `Quotes` sample's price (the first value in the last processed Quotes.PxLevels array)
+  and the first price value in the current Quotes.PxLevels array (in price steps).
+  In this case `IsDelta` is set to `1`.
 
 #### PxLevel (Price Level) ####
 | Column     | Type     | Description                 |
@@ -217,7 +220,8 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x2 - Stream identifier                      |
+| IsDelta    | bit{1}   | 0-Full, 1-Delta                              |
+| StreamID   | bit{2:7} | 0x02 - Trade stream identifier               |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Hybrid field presence bitmap. Bits:          |
 |            |          | * 0    - Internal trade (vs external trades by other traders at exchange) |
@@ -228,15 +232,25 @@ Bits 0...3 are informational, and 4-7 are presence bits.
 |            |          | * 6    - Side (0 - buy, 1 - sell)            |
 | TradeID    | uleb128  | Trade identifier                             |
 | OrderID    | uleb128  | Order identifier corresponding to this trade |
-| TradePrice | leb128   | Trade price (in price steps)                 |
-| TradeQty   | leb128   | Trade quantity                               |
+| Price      | leb128   | Trade price (in price steps) (*)             |
+| Qty        | leb128   | Trade quantity                               |
+(*) The encoding of the trade `Price` value is determined by the following rule:
+
+* If this is the first Trade sample being written after the Second sample,
+  the `Price` value represents the actual price value (in price steps).
+  In this case `IsDelta` is set to `0`.
+* For each subsequent `Trade` sample in the data stream within that `Second`,
+  the price value is the incremental difference (in price steps) between
+  the last `Trade`'s `Price` and the current `Price` price value
+  (in price steps).  In this case `IsDelta` is set to `1`.
 
 ### Order ###
 This message indicates an order-related event
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x3 - Stream identifier                      |
+| IsDelta    | bit{1}   | 0-Full, 1-Delta                              |
+| StreamID   | bit{2:7} | 0x03 - Order stream identifier               |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Field presence bitmap. Bits:                 |
 |            |          | * 0 - Order is internal (else - external)    |
@@ -247,16 +261,18 @@ This message indicates an order-related event
 |            |          | * 5 - Order is take profit                   |
 |            |          | * 6 - This is stop-loss order                |
 | OrderID    | leb128   | Order number                                 |
-| Price      | leb128   | Order Price (in price steps)                 |
+| Price      | leb128   | Order Price (in price steps) (*)             |
 | Quantity   | leb128   | Order Quantity or remaining quantity         |
 | OldOrderID | leb128   | Old OrderID for replacement orders           |
+(*) Price encoding follows the same rule as for `Trades.Price`.
 
 ### Summary ###
 This message contains market data summary information
 
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x4 - Stream identifier                      |
+| IsDelta    | bit{1}   | Const: 0-Full                                |
+| StreamID   | bit{2:7} | 0x04 - Summary stream identifier             |
 | Timestamp  | difftime | Current Time                                 |
 | FieldMask  | byte     | Field presence bitmap. Bits:                 |
 |            |          | * 0 - total bid volume                       |
@@ -272,7 +288,8 @@ This message contains market data summary information
 ### Message ###
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
-| StreamID   | byte     | 0x5 - Stream identifier                      |
+| IsDelta    | bit{1}   | Const: 0-Full                                |
+| StreamID   | bit{2:7} | 0x05 - Order stream identifier               |
 | Timestamp  | difftime | Current Time                                 |
 | Type       | byte     | Message type:                                |
 |            |          | * 0 - string                                 |
