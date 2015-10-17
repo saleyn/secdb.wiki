@@ -129,7 +129,7 @@ after the end of metadata. Used for file integrity checking.
 |             |         | 2 - Trade                                     |
 |             |         | 3 - Order                                     |
 |             |         | 4 - Summary                                   |
-|             |         | 5 - Message                                   |
+|             |         | 5 - Info                                      |
 
 ### CandlesMeta (Candles Metadata) ###
 | Column       | Type     | Description                   |
@@ -301,7 +301,7 @@ This message contains market data summary information
 | Positions  | leb128   | Open positions (< 0 - short, > 0 - long)     |
 | RiskAmt    | double   | Total open risk amount (< 0 - profit)        |
 
-### Message ###
+### Info ###
 | Column     | Type     | Description                                  |
 | ---------- | -------- | -------------------------------------------- |
 | IsDelta    | bit{1}   | Const: 0-Full                                |
@@ -310,5 +310,5 @@ This message contains market data summary information
 | Type       | byte     | Message type:                                |
 |            |          | * 0 - string                                 |
 |            |          | * 1 - resource identifier                    |
-| MsgBody    | string   | Message body (optional: set if Type is 0)    |
+| Body       | string   | Message body (optional: set if Type is 0)    |
 | ResID      | uleb128  | Resource ID  (optional: set if Type is 1)    |
