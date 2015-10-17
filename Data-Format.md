@@ -187,12 +187,12 @@ since UTC midnight of current file's date.
 | Timestamp  | msecond | (3 bytes) Current seconds since midnight |
 
 ### Quotes ###
-| Column     | Type     | Description                 |
-| ---------- | -------- | --------------------------- |
-| StreamID   | byte     | 0x1 - Stream identifier     |
-| Timestamp  | difftime | Current Time                |
-| Count      | uleb128  | Number of price quotes      |
-| Quote      | struct[] | Array of PriceQty (*)       |
+| Column     | Type     | Description                  |
+| ---------- | -------- | ---------------------------- |
+| StreamID   | byte     | 0x1 - Stream identifier      |
+| Timestamp  | difftime | Current Time                 |
+| Count      | byte     | Count of PriceQty items      |
+| Quote      | struct[] | Array of PriceQty (*)        |
 (*) The value of the _first_ price in the Quote array depends on the following rule:
 
 * If this is the first quote being written within the current second since UNIX epoch,
