@@ -147,15 +147,16 @@ after the end of metadata. Used for file integrity checking.
 | Header      | byte     | 0x4 - Candle Block Header         |
 | Filler      | byte     |                                   |
 | Resolution  | uint16   | Size of a candle in seconds       |
-| StartTime   | uint32   | Offset (sec) since midnight (*)   |
+| StartTime   | uint32   | Offset (sec) since midnight (1)   |
 | CandleCount | uint32   | Total number of candles           |
-| DataOffset  | uint32   | Offset of candle data in file(**) |
-(*)  - The candles cover a continuous homogeneous time interval beginning with
+| DataOffset  | uint32   | Offset of candle data in file (2) |
+1. The candles cover a continuous homogeneous time interval beginning with
 `StartTime` and lasting for `CandleCount` candle intervals of the given `Resolution`.
-(**) - The offset is specified from the beginning of file
+2. The offset is specified from the beginning of file.
 
 ### Candle (Candle Data) ###
-* These samples get repeated CandleCount times as specified in the corresponding CandleHeader
+* These samples get repeated `CandleCount` times as specified in the corresponding
+`CandleHeader`.
 
 | Column     | Type   | Description                                    |
 | ---------- | ------ | ---------------------------------------------- |
@@ -171,7 +172,7 @@ after the end of metadata. Used for file integrity checking.
 | Column     | Type   | Description                                   |
 | ---------- | ------ | --------------------------------------------- |
 | MagicConst | uint32 | 0xABBABABA (*)                                |
-(*) This constant value signifies beginning of data streams
+(*) This constant value signifies beginning of data streams.
 
 ## Stream Data ##
 Stream Data consists of a header and body.
