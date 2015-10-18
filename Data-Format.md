@@ -48,11 +48,6 @@ format for serialization.
 +---------------------------------+
 | StreamsMeta - Streams Metadata  | ---- Has data offset pointing to ---+
 |+-------------------------------+|      the beginning of streamed data |
-||StreamMeta[1]                  ||                                     v
-|| ...                           ||                                     |
-||StreamMeta[S]                  ||                                     |
-|+-------------------------------+|                                     |
-+---------------------------------+                                     |
 | CandlesMeta - Candles Metadata  |                                     |
 |+-------------------------------+|                                     v
 ||CandleHeader[1] (e.g. 1m bars) || -- Offset to candle data --+        |
@@ -114,25 +109,19 @@ DataOffset is the file offset to the first non-metadata/candle streamed message 
 |             |          | 1 - gzip                                           |
 | DataOffset  | uint32   | Offset to data (*)                                 |
 | StreamCount | byte     | Number of streams (excluding mandatory StreamID=0) |
-| StreamMetas | struct[] | Array of StreamMeta                                |
+| StreamIDs   | byte[]   | Array of StreamIDs, where StreamID is one of:      |
+|             |          |   1 - Quotes                                       |
+|             |          |   2 - Trade                                        |
+|             |          |   3 - Order                                        |
+|             |          |   4 - Summary                                      |
+|             |          |   5 - Info                                         |
 (*) - used for validating that the position of data begins immediately
 after the end of metadata. Used for file integrity checking.
-
-### StreamMeta (Stream Metadata) ###
-| Column      | Type    | Description                                   |
-| ----------- | ------  | --------------------------------------------- |
-| Header      | byte    | 0x2 - Stream header                           |
-| StreamID    | byte    | 0 - Seconds (mandatory stream)                |
-|             |         | 1 - Quotes                                    |
-|             |         | 2 - Trade                                     |
-|             |         | 3 - Order                                     |
-|             |         | 4 - Summary                                   |
-|             |         | 5 - Info                                      |
 
 ### CandlesMeta (Candles Metadata) ###
 | Column       | Type     | Description                   |
 | ------------ | -------- | ----------------------------- |
-| Header       | byte     | 0x3 - Candles metadata header |
+| Header       | byte     | 0x2 - Candles metadata header |
 | Filler       | byte     |                               |
 | HdrCount     | uint16   | Number of candle headers      |
 | CandleHdrs   | struct[] | Array of CandleHeader         |
@@ -144,7 +133,7 @@ after the end of metadata. Used for file integrity checking.
 
 | Column      | Type     | Description                       |
 | ----------- | -------- | --------------------------------- |
-| Header      | byte     | 0x4 - Candle Block Header         |
+| Header      | byte     | 0x3 - Candle Block Header         |
 | Filler      | byte     |                                   |
 | Resolution  | uint16   | Size of a candle in seconds       |
 | StartTime   | int32    | Offset (sec) since midnight       |
