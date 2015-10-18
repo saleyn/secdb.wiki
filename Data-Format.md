@@ -147,10 +147,12 @@ after the end of metadata. Used for file integrity checking.
 | Header      | byte     | 0x4 - Candle Block Header         |
 | Filler      | byte     |                                   |
 | Resolution  | uint16   | Size of a candle in seconds       |
-| StartTime   | int32    | Offset (sec) since midnight       |
+| StartTime   | uint32   | Offset (sec) since midnight (*)   |
 | CandleCount | uint32   | Total number of candles           |
-| DataOffset  | uint32   | Offset of candle data in file(*)  |
-(*) - The offset is specified from the beginning of file
+| DataOffset  | uint32   | Offset of candle data in file(**) |
+(*)  - The candles cover a continuous homogeneous time interval beginning with
+`StartTime` and lasting for `CandleCount` candle intervals of the given `Resolution`.
+(**) - The offset is specified from the beginning of file
 
 ### Candle (Candle Data) ###
 * These samples get repeated CandleCount times as specified in the corresponding CandleHeader
