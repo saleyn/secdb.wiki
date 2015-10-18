@@ -55,22 +55,20 @@ format for serialization.
 +---------------------------------+                                     |
 | CandlesMeta - Candles Metadata  |                                     |
 |+-------------------------------+|                                     v
-||CandleInfo[1]                  || -- Offset to candle data --+        |
+||CandleHeader[1] (e.g. 1m bars) || -- Offset to candle data --+        |
 || ...                           ||                            |        |
-||CandleInfo[N]                  || ----+                      v        |
+||CandleHeader[N] (e.g. 1h bars) || ----+                      v        |
 |+-------------------------------+|     |                      |        |
 +---------------------------------+     v                      |        |
 |+-------------------------------+|     |                      |        |
-||CandleHeader[1] (e.g. 1m bars) || <---|----------------------+        |
-||Candle[1]                      ||     |                               v
-||Candle[M]                      ||     |                               |
+||Candle[1]                      || <---|----------<-----------+        v
+||Candle[M]                      ||     v                               |
 |+-------------------------------+|     |                               |
-||CandleHeader[N] (e.g. 1h bars) || <---+                               |
-||Candle[1]                      ||                                     v
-||Candle[K]                      ||                                     |
+||Candle[1]                      || <---+                               |
+||Candle[K]                      ||                                     v
 |+-------------------------------+|                                     |
 +---------------------------------+                                     |
-| Beginning of Stream Data Marker | <-----------------------------------+
+| Beginning of Stream Data Marker | <--------------<--------------------+
 +---------------------------------+
 |                                 |
 | Stream Data                     |
