@@ -155,15 +155,15 @@ after the end of metadata. Used for file integrity checking.
 ### Candle (Candle Data) ###
 * These samples get repeated CandleCount times as specified in the corresponding CandleHeader
 
-| Column     | Type   | Description                                   |
-| ---------- | ------ | --------------------------------------------- |
-| Open       | int32  | Open price in price steps                     |
-| High       | int32  | High price in price steps                     |
-| Low        | int32  | Low price in price steps                      |
-| Close      | int32  | Close price in price steps                    |
-| BuyVolume  | int32  | Total buy volume                              |
-| SellVolume | int32  | Total sell volume                             |
-| Offset     | uint64 | File offset to the first quote in this candle |
+| Column     | Type   | Description                                    |
+| ---------- | ------ | ---------------------------------------------- |
+| Open       | int32  | Open price in price steps                      |
+| High       | int32  | High price in price steps                      |
+| Low        | int32  | Low price in price steps                       |
+| Close      | int32  | Close price in price steps                     |
+| BuyVolume  | int32  | Total buy volume                               |
+| SellVolume | int32  | Total sell volume                              |
+| Offset     | uint64 | File offset to the first second in this candle |
 
 ## Beginning of Stream Data Marker ##
 | Column     | Type   | Description                                   |
