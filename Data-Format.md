@@ -147,7 +147,7 @@ after the end of metadata. Used for file integrity checking.
 | Header      | byte     | 0x4 - Candle Block Header         |
 | Filler      | byte     |                                   |
 | Resolution  | uint16   | Size of a candle in seconds       |
-| StartTime   | uint32   | Offset (sec) since midnight       |
+| StartTime   | int32    | Offset (sec) since midnight       |
 | CandleCount | uint32   | Total number of candles           |
 | DataOffset  | uint32   | Offset of candle data in file(*)  |
 (*) - The offset is specified from the beginning of file
