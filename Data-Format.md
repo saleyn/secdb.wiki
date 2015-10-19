@@ -7,7 +7,7 @@ SecDB files are stored in the file system using the following naming convention:
 ```
 ROOT_DIR   - variable holding the root of the SecDB directory tree
 
-${ROOT_DIR}/EXCHANGE/SYMBOL/YYYY/MM/INSTRUMENT.YYYYMMDD.sdb
+${ROOT_DIR}/EXCHANGE/SYMBOL/YYYY/MM/YYYYMMDD.INSTRUMENT.sdb
 
 where:
     EXCHANGE    - the name of the exchange (e.g. "KRX")
