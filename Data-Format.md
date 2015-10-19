@@ -283,21 +283,20 @@ This message indicates an order-related event
 ### Summary Stream ###
 This message contains market data summary information
 
-| Column     | Type     | Description                                  |
-| ---------- | -------- | -------------------------------------------- |
-| IsDelta    | bit{1}   | Const: 0-Full                                |
-| StreamID   | bit{2:7} | 0x04 - Summary stream identifier             |
-| Timestamp  | difftime | Current Time                                 |
-| FieldMask  | byte     | Field presence bitmap. Bits:                 |
-|            |          | * 0 - total bid volume                       |
-|            |          | * 1 - total ask volume                       |
-|            |          | * 2 - session limits (high,low)              |
-|            |          | * 3 - open positions                         |
-|            |          | * 4 - total risk in base currency            |
-| BidQty     | uleb128  | Total bid volume                             |
-| AskQty     | uleb128  | Total ask volume                             |
-| Positions  | leb128   | Open positions (< 0 - short, > 0 - long)     |
-| RiskAmt    | double   | Total open risk amount (< 0 - profit)        |
+| Column     | Type     | Description                                         |
+| ---------- | -------- | --------------------------------------------------- |
+| IsDelta    | bit{1}   | Const: 0-Full                                       |
+| StreamID   | bit{2:7} | 0x04 - Summary stream identifier                    |
+| Timestamp  | difftime | Current Time                                        |
+| FieldMask  | byte     | Field presence bitmap. Bits:                        |
+|            |          | * 0 - total bid volume (BidQty)                     |
+|            |          | * 1 - total ask volume (AskQty)                     |
+|            |          | * 2 - open positions (Positions)                    |
+|            |          | * 3 - total risk in base currency (RiskAmt)         |
+| BidQty     | uleb128  | Total bid volume (optional)                         |
+| AskQty     | uleb128  | Total ask volume (optional)                         |
+| Positions  | leb128   | Open positions (< 0 - short, > 0 - long) (optional) |
+| RiskAmt    | double   | Total open risk amount (< 0 - profit) (optional)    |
 
 ### Info ###
 | Column     | Type     | Description                                  |
