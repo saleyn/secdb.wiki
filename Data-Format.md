@@ -181,14 +181,14 @@ The header is composed of three fields:
 +-------+--------+---------+
 |IsDelta|StreamID|Timestamp|
 +-------+--------+---------+
-  1bit     7bits    leb128
+  1bit     7bits   uleb128
 ```
 * `IsDelta`   - Indicates if the sample contains a metric (e.g. price) that represents
   the delta from the prior sample in the same stream
 * `StreamID`  - the stream identifier
 * `Timestamp` - in the `Seconds` stream this value is the number of seconds since midnight
-(UTC) coded as a `3 bytes int32`. In all other streams this is the number of
-microseconds since the second found in the prior `Seconds` sample coded as `leb128`.
+(UTC) coded as a `3 bytes uint32`. In all other streams this is the number of
+microseconds since the second found in the prior `Seconds` sample coded as `uleb128`.
 
 ### Seconds Stream ###
 This is a mandatory stream designated to record markers of seconds elapsed
