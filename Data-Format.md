@@ -269,14 +269,14 @@ This message indicates an order-related event
 | FieldMask  | byte     | Field presence bitmap. Bits:                 |
 |            |          | * 0 - Order is internal (else - external)    |
 |            |          | * 1 - Cancel all (no following fields)       |
-|            |          | * 2 - Order is active (else - canceled)      |
-|            |          | * 3 - This is a replacement order (has OldOrderID) |
-|            |          | * 4 - Side (0 - buy, 1 - sell) of active order     |
+|            |          | * 2 - Order is active, OrderID,Price,Qty present (else - canceled, only OrderID present)          |
+|            |          | * 3 - This is a replacement order (has OrderID,Price,Qty,OrdOrderID) |
+|            |          | * 4 - Side (0 - buy, 1 - sell) of active order                       |
 |            |          | * 5 - Order is take profit                   |
 |            |          | * 6 - This is stop-loss order                |
 | OrderID    | leb128   | Order number                                 |
 | Price      | leb128   | Order Price (in price steps) (*)             |
-| Quantity   | leb128   | Order Quantity or remaining quantity         |
+| Qty        | leb128   | Order Quantity or remaining quantity         |
 | OldOrderID | leb128   | Old OrderID for replacement orders           |
 (*) Price encoding follows the same rule as for `Trades.Price`.
 
