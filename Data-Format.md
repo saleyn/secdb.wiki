@@ -90,7 +90,7 @@ instr:    KR4101K90008
 secid:    1234
 px-step:  0.05
 depth:    3
-timezone: +0900
+timezone: +0900 KST
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
 | Field       | Format     | Required | Description                      |
