@@ -88,8 +88,9 @@ exchange: KRX
 symbol:   KR4101
 instr:    KR4101K90008
 secid:    1234
-depth:    2
 px-step:  0.05
+depth:    3
+timezone: +0900
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
 | Field       | Format     | Required | Description                      |
@@ -102,6 +103,7 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | secid       | Inst       |    Y     | Exchange-assigned security ID    |
 | depth       | Int        |    Y     | Max depth of market quote levels |
 | px-step     | Float      |    Y     | Instrument's minimal price step  |
+| timezone    | string     |    Y     | Local data timezone (fmt: +HHMM) |
 | uuid        | String     |    Y     | Company-generated Unique file ID |
 
 ### StreamsMeta (Streams Metadata) ###
