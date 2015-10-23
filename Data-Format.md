@@ -102,7 +102,6 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | secid       | Inst                      |    Y     | Exchange-assigned security ID    |
 | depth       | Int                       |    Y     | Max depth of market quote levels |
 | px-step     | Float                     |    Y     | Instrument's minimal price step  |
-| timezone    | string                    |    Y     | Local data timezone (fmt: +HHMM) |
 | uuid        | String                    |    Y     | Company-generated Unique file ID |
 (*) The date corresponds to the beginning of market data hours in UTC. The time zone is
 expressed as the `+/-` sign followed by `HHMM` offset and the symbolic acronym of the time zone name.
