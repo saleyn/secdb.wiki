@@ -83,28 +83,29 @@ immediately after the required section and before the terminating ``\n\n``.
 ```
 #!/usr/bin/env secdb
 version:  2
-date:     2012-01-15
+date:     2012-01-15 UTC (+0900 KST)
 exchange: KRX
 symbol:   KR4101
 instr:    KR4101K90008
 secid:    1234
 px-step:  0.05
 depth:    3
-timezone: +0900 KST
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
-| Field       | Format     | Required | Description                      |
-| ----------- | ---------- | -------- | -------------------------------- |
-| version     | Int        |    Y     | File format version              |
-| date        | YYYY-MM-DD |    Y     | UTC date of market data          |
-| exchange    | String     |    Y     | Exchange producing market data   |
-| symbol      | String     |    Y     | Company-assigned security name   |
-| instr       | String     |    Y     | Exchange-assigned security name  |
-| secid       | Inst       |    Y     | Exchange-assigned security ID    |
-| depth       | Int        |    Y     | Max depth of market quote levels |
-| px-step     | Float      |    Y     | Instrument's minimal price step  |
-| timezone    | string     |    Y     | Local data timezone (fmt: +HHMM) |
-| uuid        | String     |    Y     | Company-generated Unique file ID |
+| Field       | Format                    | Required | Description                      |
+| ----------- | ------------------------- | -------- | -------------------------------- |
+| version     | Int                       |    Y     | File format version              |
+| date        | YYYY-MM-DD UTC (+HHMM TZ) |    Y     | UTC date of market data (*)      |
+| exchange    | String                    |    Y     | Exchange producing market data   |
+| symbol      | String                    |    Y     | Company-assigned security name   |
+| instr       | String                    |    Y     | Exchange-assigned security name  |
+| secid       | Inst                      |    Y     | Exchange-assigned security ID    |
+| depth       | Int                       |    Y     | Max depth of market quote levels |
+| px-step     | Float                     |    Y     | Instrument's minimal price step  |
+| timezone    | string                    |    Y     | Local data timezone (fmt: +HHMM) |
+| uuid        | String                    |    Y     | Company-generated Unique file ID |
+(*) The date corresponds to the beginning of market data hours in UTC. The time zone is
+expressed as the `+/-` sign followed by `HHMM` offset and the symbolic acronym of the time zone name.
 
 ### StreamsMeta (Streams Metadata) ###
 DataOffset is the file offset to the first non-metadata/candle streamed message in the file.
