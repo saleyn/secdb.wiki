@@ -83,7 +83,7 @@ immediately after the required section and before the terminating ``\n\n``.
 ```
 #!/usr/bin/env secdb
 version:  2
-date:     2012-01-15 UTC (+0900 KST)
+utc-date: 2012-01-15 (+0900 KST)
 exchange: KRX
 symbol:   KR4101
 instr:    KR4101K90008
@@ -95,7 +95,7 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | Field       | Format                    | Required | Description                      |
 | ----------- | ------------------------- | -------- | -------------------------------- |
 | version     | Int                       |    Y     | File format version              |
-| date        | YYYY-MM-DD UTC (+HHMM TZ) |    Y     | UTC date of market data (*)      |
+| utc-date    | YYYY-MM-DD (+HHMM TZ)     |    Y     | UTC date of market data (*)      |
 | exchange    | String                    |    Y     | Exchange producing market data   |
 | symbol      | String                    |    Y     | Company-assigned security name   |
 | instr       | String                    |    Y     | Exchange-assigned security name  |
