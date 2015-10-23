@@ -33,7 +33,7 @@ format for serialization.
 | double   | floating point 64-bit number                                               |
 | leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)             |
 | uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128)    |
-| midsecs  | int (24bits) seconds since midnight of the current date of this file (UTC) |
+| midsecs  | leb128 seconds since midnight of the current date of this file (UTC)       |
 | datetime | uint64 - microseconds since UNIX epoch (1970-01-01 00:00:00 UTC)           |
 | difftime | uleb128 - number of microseconds since last difftime or second stamp       |
 | string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)          |
@@ -189,7 +189,7 @@ The header is composed of three fields:
   the delta from the prior sample in the same stream
 * `StreamID`  - the stream identifier
 * `Timestamp` - in the `Seconds` stream this value is the number of seconds since midnight
-(UTC) coded as a `3 bytes uint32`. In all other streams this is the number of
+(UTC) coded as a signed `leb128` integer. In all other streams this is the number of
 microseconds since the second found in the prior `Seconds` sample coded as `uleb128`.
 
 ### Seconds Stream ###
@@ -200,7 +200,7 @@ since UTC midnight of current file's date.
 | ---------- | --------- | -------------------------------------------- |
 | IsDelta    | bit{1}    | Const: 0-Full                                |
 | StreamID   | bit{2:7}  | 0x00 - Seconds stream identifier             |
-| Timestamp  | midsecs   | (3 bytes int) Current seconds since midnight |
+| Timestamp  | midsecs   | (leb128) Current seconds since UTC midnight  |
 
 ### Quotes Stream ###
 | Column     | Type      | Description                    |
