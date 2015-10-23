@@ -33,7 +33,7 @@ format for serialization.
 | double   | floating point 64-bit number                                               |
 | leb128   | [little endian base 128](https://en.wikipedia.org/wiki/LEB128)             |
 | uleb128  | [unsigned little endian base 128](https://en.wikipedia.org/wiki/LEB128)    |
-| msecond  | int (24bits) seconds since midnight of the current date of this file (UTC) |
+| midsecs  | int (24bits) seconds since midnight of the current date of this file (UTC) |
 | datetime | uint64 - microseconds since UNIX epoch (1970-01-01 00:00:00 UTC)           |
 | difftime | uleb128 - number of microseconds since last difftime or second stamp       |
 | string   | string (uleb128 size followed by UTF8 bytes with 128k size limit)          |
@@ -144,14 +144,14 @@ after the end of metadata. Used for file integrity checking.
 * Candle resolutions have pre-allocated chunk sizes
 * Candle data contains offsets in the data segment
 
-| Column      | Type     | Description                       |
-| ----------- | -------- | --------------------------------- |
-| Header      | byte     | 0x4 - Candle Block Header         |
-| Filler      | byte     |                                   |
-| Resolution  | uint16   | Size of a candle in seconds       |
-| StartTime   | uint32   | Offset (sec) since midnight (1)   |
-| CandleCount | uint32   | Total number of candles           |
-| DataOffset  | uint32   | Offset of candle data in file (2) |
+| Column      | Type     | Description                         |
+| ----------- | -------- | ----------------------------------- |
+| Header      | byte     | 0x4 - Candle Block Header           |
+| Filler      | byte     |                                     |
+| Resolution  | uint16   | Size of a candle in seconds         |
+| StartTime   | int32    | Offset (sec) since UTC midnight (1) |
+| CandleCount | uint32   | Total number of candles             |
+| DataOffset  | uint32   | Offset of candle data in file (2)   |
 1. The candles cover a continuous homogeneous time interval beginning with
 `StartTime` and lasting for `CandleCount` candle intervals of the given `Resolution`.
 2. The offset is specified from the beginning of file.
@@ -196,11 +196,11 @@ microseconds since the second found in the prior `Seconds` sample coded as `uleb
 This is a mandatory stream designated to record markers of seconds elapsed
 since UTC midnight of current file's date.
 
-| Column     | Type      | Description                              |
-| ---------- | --------- | ---------------------------------------- |
-| IsDelta    | bit{1}    | Const: 0-Full                            |
-| StreamID   | bit{2:7}  | 0x00 - Seconds stream identifier         |
-| Timestamp  | msecond   | (3 bytes) Current seconds since midnight |
+| Column     | Type      | Description                                  |
+| ---------- | --------- | -------------------------------------------- |
+| IsDelta    | bit{1}    | Const: 0-Full                                |
+| StreamID   | bit{2:7}  | 0x00 - Seconds stream identifier             |
+| Timestamp  | midsecs   | (3 bytes int) Current seconds since midnight |
 
 ### Quotes Stream ###
 | Column     | Type      | Description                    |
