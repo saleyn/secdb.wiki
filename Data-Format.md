@@ -80,7 +80,7 @@ format for serialization.
 File Header is stored in ASCII format separated from the rest of the binary data with ``\n\n``.
 Required fields are given in the order listed below. The header may contain optional fields
 immediately after the required section and before the terminating ``\n\n``.
-```
+```bash
 #!/usr/bin/env secdb
 version:  2
 utc-date: 2012-01-15 (+0900 KST)
@@ -92,17 +92,17 @@ px-step:  0.05
 depth:    3
 uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 ```
-| Field    | Format                | Req | Description                      |
-| -------- | --------------------- | --- | -------------------------------- |
-| version  | Int                   |  Y  | File format version              |
-| utc-date | YYYY-MM-DD (+HHMM TZ) |  Y  | UTC date of market data (*)      |
-| exchange | String                |  Y  | Exchange producing market data   |
-| symbol   | String                |  Y  | Company-assigned security name   |
-| instr    | String                |  Y  | Exchange-assigned security name  |
-| secid    | Inst                  |  Y  | Exchange-assigned security ID    |
-| depth    | Int                   |  Y  | Max depth of market quote levels |
-| px-step  | Float                 |  Y  | Instrument's minimal price step  |
-| uuid     | String                |  Y  | Company-generated Unique file ID |
+| Field    | Format                | Req | Description                     |
+| -------- | --------------------- | --- | ------------------------------- |
+| version  | Int                   |  Y  | File format version             |
+| utc-date | YYYY-MM-DD (+HHMM TZ) |  Y  | UTC date of market data (*)     |
+| exchange | String                |  Y  | Exchange producing market data  |
+| symbol   | String                |  Y  | Company-assigned security name  |
+| instr    | String                |  Y  | Exchange-assigned security name |
+| secid    | Inst                  |  Y  | Exchange-assigned security ID   |
+| depth    | Int                   |  Y  | Max depth of market quotes      |
+| px-step  | Float                 |  Y  | Instrument's min price step     |
+| uuid     | String                |  Y  | Company-generated uniq file ID  |
 (*) The date corresponds to the beginning of market data hours in UTC. The time zone is
 expressed as the `+/-` sign followed by `HHMM` offset and the symbolic acronym of the time zone name.
 
