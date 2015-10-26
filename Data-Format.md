@@ -211,8 +211,8 @@ since UTC midnight of current file's date.
 | BidCount   | bit{0:3}  | Count of bids in PxLevel items |
 | AskCount   | bit{4:7}  | Count of asks in PxLevel items |
 | PxLevels   | struct[]  | Array of PxLevel (*)           |
-(*) `PxLevels` array is composed of `BidCount` bids (descending order) followed by
-`AskCount` asks (ascending order). The value of the _first_ bid price in the `PxLevels`
+(*) `PxLevels` array is composed of `BidCount` bids followed by `AskCount` asks
+all sorted in the ascending order. The value of the _first_ bid price in the `PxLevels`
 array depends on the following rule:
 
 * If this is the first `Quotes` sample being written after the `Second` sample,
