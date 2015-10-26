@@ -100,7 +100,7 @@ uuid:     a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11
 | symbol   | String                |  Y  | Company-assigned security name  |
 | instr    | String                |  Y  | Exchange-assigned security name |
 | secid    | Inst                  |  Y  | Exchange-assigned security ID   |
-| depth    | Int                   |  Y  | Max depth of market quotes      |
+| depth    | Int                   |  Y  | Max depth of mkt quotes (1..16) |
 | px-step  | Float                 |  Y  | Instrument's min price step     |
 | uuid     | String                |  Y  | Company-generated uniq file ID  |
 (*) The date corresponds to the beginning of market data hours in UTC. The time zone is
