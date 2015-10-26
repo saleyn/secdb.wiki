@@ -226,8 +226,8 @@ array depends on the following rule:
 
 Example (`IsDelta` = 1, `BidCount` = 2, `AskCount` = 2):
 ```
-PxLevels = [{60, 20}, {58, 15},  // Bids, level[1] price is 60, level[2] price is 58
-            {65, 30}, {67, 45}]  // Asks, level[1] price is 65, level[2] price is 67
+PxLevels = [{58, 20}, {60, 15},  // Bids, best bid price is 60, level[2] price is 58
+            {65, 30}, {67, 45}]  // Asks, best ask price is 65, level[2] price is 67
 ```
 #### PxLevel (Price Level) ####
 | Column     | Type     | Description                 |
