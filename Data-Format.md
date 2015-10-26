@@ -205,12 +205,15 @@ since UTC midnight of current file's date.
 ### Quotes Stream ###
 | Column     | Type      | Description                    |
 | ---------- | --------- | ------------------------------ |
-| IsDelta    | bit{1}    | 0-Full, 1-Delta                |
-| StreamID   | bit{2:7}  | 0x01 - Quote stream identifier |
+| IsDelta    | bit{0}    | 0-Full, 1-Delta                |
+| StreamID   | bit{1:7}  | 0x01 - Quote stream identifier |
 | Timestamp  | difftime  | Current Time                   |
-| Count      | byte      | Count of PxLevel items         |
+| BidCount   | bit{0:3}  | Count of bids in PxLevel items |
+| AskCount   | bit{4:7}  | Count of asks in PxLevel items |
 | PxLevels   | struct[]  | Array of PxLevel (*)           |
-(*) The value of the _first_ price in the PxLevels array depends on the following rule:
+(*) `PxLevels` array is composed of `BidCount` bids (descending order) followed by
+`AskCount` asks (ascending order). The value of the _first_ bid price in the `PxLevels`
+array depends on the following rule:
 
 * If this is the first `Quotes` sample being written after the `Second` sample,
   the value of the first price in the `PxLevels` array represents the actual price value
@@ -221,6 +224,11 @@ since UTC midnight of current file's date.
   and the first price value in the current Quotes.PxLevels array (in price steps).
   In this case `IsDelta` is set to `1`.
 
+Example (`IsDelta` = 1, `BidCount` = 2, `AskCount` = 2):
+```
+PxLevels = [{60, 20}, {58, 15},  // Bids, level[1] price is 60, level[2] price is 58
+            {65, 30}, {67, 45}]  // Asks, level[1] price is 65, level[2] price is 67
+```
 #### PxLevel (Price Level) ####
 | Column     | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
