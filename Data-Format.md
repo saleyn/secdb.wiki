@@ -233,7 +233,7 @@ PxLevels = [{58, 20}, {60, 15},  // Bids, best bid price is 60, level[2] price i
 | Column     | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
 | Price      | leb128   | Price (in price steps) (*)  |
-| Quantity   | leb128   | Bid Qty (>0), Ask Qty (<0)  |
+| Quantity   | leb128   | Bid Qty (>0), Ask Qty (>0)  |
 (*) See the note above for the value of the first price in the PxLevels array.
 For every subsequent price at position `N` in the Quote array, the value is the
 difference between `[N-1]` and `[N]` price values expressed in price steps.
